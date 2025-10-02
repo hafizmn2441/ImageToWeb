@@ -31,10 +31,22 @@ export default function SuccessPage() {
         </h3>
 
         <div className="flex justify-center mb-8">
-          <div className="space-y-1">
-            <div className="h-8 w-8 bg-accent/20 rounded-full mx-auto" />
-            <div className="h-8 w-8 bg-accent/40 rounded-full mx-auto" />
-            <div className="h-8 w-8 bg-accent/60 rounded-full mx-auto" />
+          <div className="relative">
+            <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-accent/40 via-accent/60 to-accent/80 -translate-x-1/2" />
+            <div className="relative space-y-6">
+              <div className="flex items-center gap-3">
+                <div className="h-3 w-3 bg-accent rounded-full animate-pulse" />
+                <div className="h-1 w-16 bg-accent/40 rounded-full" />
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="h-3 w-3 bg-accent rounded-full animate-pulse" style={{ animationDelay: '0.2s' }} />
+                <div className="h-1 w-16 bg-accent/60 rounded-full" />
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="h-3 w-3 bg-accent rounded-full animate-pulse" style={{ animationDelay: '0.4s' }} />
+                <div className="h-1 w-16 bg-accent/80 rounded-full" />
+              </div>
+            </div>
           </div>
         </div>
 

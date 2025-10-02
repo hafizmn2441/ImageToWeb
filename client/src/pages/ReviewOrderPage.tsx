@@ -2,7 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useLocation } from "wouter";
 import Header from "@/components/Header";
-import { AlertCircle, Ticket, ShoppingCart } from "lucide-react";
+import StepIndicator from "@/components/StepIndicator";
+import { AlertCircle, Ticket, ShoppingCart, ArrowRight, Receipt } from "lucide-react";
 
 export default function ReviewOrderPage() {
   const [, setLocation] = useLocation();
@@ -22,7 +23,7 @@ export default function ReviewOrderPage() {
   const total = 97.2;
 
   return (
-    <div className="min-h-screen bg-background pb-32">
+    <div className="min-h-screen bg-gradient-to-b from-background to-primary/5 pb-32">
       <Header
         showBack
         showCancel
@@ -30,13 +31,23 @@ export default function ReviewOrderPage() {
         onCancel={() => setLocation('/')}
       />
 
+      <StepIndicator
+        steps={['Select', 'Review', 'Pay', 'Ticket']}
+        currentStep={1}
+      />
+
       <div className="max-w-2xl mx-auto p-6">
-        <h1 className="text-3xl font-bold text-primary mb-2">
-          Review Your Order
-        </h1>
-        <p className="text-muted-foreground mb-8">
-          Please review your selection before payment
-        </p>
+        <div className="text-center mb-8">
+          <div className="inline-block bg-primary/10 rounded-full p-4 mb-4">
+            <Receipt className="h-12 w-12 text-primary" />
+          </div>
+          <h1 className="text-4xl font-bold text-primary mb-2">
+            Review Your Order
+          </h1>
+          <p className="text-muted-foreground text-lg">
+            Please review your selection before payment
+          </p>
+        </div>
 
         {/* Tickets Section */}
         <Card className="p-6 mb-4 bg-primary/5">
@@ -146,10 +157,10 @@ export default function ReviewOrderPage() {
         </Card>
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 p-6 bg-background border-t">
+      <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background to-transparent">
         <Button
           size="lg"
-          className="w-full max-w-2xl mx-auto bg-primary text-primary-foreground text-xl py-8 rounded-3xl block"
+          className="w-full max-w-2xl mx-auto bg-gradient-to-r from-primary to-primary/90 text-primary-foreground text-xl py-8 rounded-3xl block shadow-2xl group"
           onClick={() => {
             console.log('Proceed to Payment');
             setLocation('/payment-method');
@@ -157,6 +168,7 @@ export default function ReviewOrderPage() {
           data-testid="button-proceed-payment"
         >
           Proceed To Payment
+          <ArrowRight className="ml-3 h-6 w-6 group-hover:translate-x-1 transition-transform" />
         </Button>
       </div>
     </div>
