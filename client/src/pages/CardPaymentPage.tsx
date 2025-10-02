@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useLocation } from "wouter";
 import Header from "@/components/Header";
+import CountdownTimer from "@/components/CountdownTimer";
 
 export default function CardPaymentPage() {
   const [, setLocation] = useLocation();
@@ -30,11 +31,18 @@ export default function CardPaymentPage() {
           </div>
         </Card>
 
-        <Card className="p-12 flex items-center justify-center bg-muted/30">
+        <Card className="p-12 flex items-center justify-center bg-muted/30 mb-8">
           <div className="text-center">
             <div className="text-8xl mb-4">💳</div>
             <p className="text-muted-foreground">Card Terminal</p>
           </div>
+        </Card>
+
+        <Card className="p-6 bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900">
+          <p className="text-center text-amber-800 dark:text-amber-300 mb-4">
+            Transaction will time out in
+          </p>
+          <CountdownTimer seconds={60} onComplete={() => console.log('Timeout')} />
         </Card>
       </div>
 
